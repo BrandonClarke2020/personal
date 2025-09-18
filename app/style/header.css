@@ -1,0 +1,69 @@
+.dynamic {
+  transition: cubic-bezier(0.215, 0.61, 0.355, 1) 0.75s;
+  /* max-width: 100%; */
+}
+
+.squircle {
+  max-width: fit-content;
+  border-radius: 1rem;
+  padding: 0.25rem 0.5rem;
+}
+
+@supports (corner-shape: scoop) {
+  .squircle {
+    border-radius: 50%;
+    corner-shape: squircle;
+    padding: 0.5rem;
+  }
+  .gradient-border::before {
+    corner-shape: squircle;
+  }
+}
+@property --angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0turn;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(0.5rem);
+  backdrop-filter: blur(0.5rem);
+}
+
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: conic-gradient(
+    from var(--angle),
+    var(--primary),
+    var(--secondary),
+    var(--primary)
+  );
+  border-radius: inherit;
+  padding: 0.15rem;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  z-index: -1;
+  animation: gradient-spin 1s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+  animation-play-state: running;
+}
+
+.gradient-border:hover::before {
+  /* animation-play-state: paused; */
+}
+
+.glow {
+  box-shadow: 0 0 1rem var(--primary);
+}
+
+@keyframes gradient-spin {
+  to {
+    --angle: 1turn;
+  }
+}
